@@ -16,7 +16,7 @@ JNIEnv* envForThread(bool& attached) {
     attached = false;
     JNIEnv* env = nullptr;
     if (g_vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6) != JNI_OK) {
-        if (g_vm->AttachCurrentThread(reinterpret_cast<void**>(&env), nullptr) != JNI_OK) return nullptr;
+          if (g_vm->AttachCurrentThread(&env, nullptr) != JNI_OK) return nullptr;
         attached = true;
     }
     return env;
