@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(dungeonmaster LANGUAGES CXX)
+file(GLOB GAME_SOURCES CONFIGURE_DEPENDS "*.cpp")
+list(REMOVE_ITEM GAME_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/ui.cpp")
+add_library(dungeonmaster SHARED ${GAME_SOURCES})
+target_compile_features(dungeonmaster PRIVATE cxx_std_20)
+target_compile_options(dungeonmaster PRIVATE -O2 -Wall -Wextra -Wno-unused-parameter)
